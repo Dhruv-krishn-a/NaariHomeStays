@@ -1,0 +1,103 @@
+.floating-contact-wrapper {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 9999;
+}
+
+.floating-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    text-decoration: none;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.floating-btn i {
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s ease;
+}
+
+.floating-btn:hover {
+    transform: translateY(-8px) scale(1.05);
+}
+
+.floating-btn:hover i {
+    transform: scale(1.2);
+}
+
+.floating-btn:active {
+    transform: translateY(-2px) scale(0.95);
+}
+
+/* Phone Button (Gold Theme) */
+.phone-btn {
+    background: var(--gold);
+    border: 2px solid transparent;
+}
+.phone-btn:hover {
+    background: #111;
+    color: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 15px 25px rgba(188, 157, 106, 0.4);
+}
+
+/* WhatsApp Button */
+.wa-btn {
+    background: #25D366;
+}
+.wa-btn:hover {
+    background: #128C7E;
+    box-shadow: 0 15px 25px rgba(37, 211, 102, 0.4);
+}
+
+/* Pulse Animation for WhatsApp */
+.pulse-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #25D366;
+    border-radius: 50%;
+    z-index: 1;
+    animation: pulse-animation 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@keyframes pulse-animation {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.8;
+    }
+    70% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .floating-contact-wrapper {
+        bottom: 15px;
+        right: 15px;
+        gap: 10px;
+    }
+    .floating-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+}

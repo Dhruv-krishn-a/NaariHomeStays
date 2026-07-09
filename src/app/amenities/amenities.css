@@ -1,0 +1,150 @@
+/* --- AMENITIES SPECIFIC STYLES --- */
+.amenities-hero {
+    height: 50vh;
+    width: 100%;
+    position: relative;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-top: -220px;
+    margin-bottom: 80px;
+}
+
+.amenities-hero img {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+}
+
+.amenities-hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    color: white;
+}
+
+.amenities-hero-content h1 {
+    font-family: var(--serif);
+    font-size: 4.5rem;
+    margin-bottom: 10px;
+    line-height: 1;
+}
+
+/* Feature Grid Redesign */
+.premium-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 120px;
+}
+
+.premium-feature-card {
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    padding: 50px 40px;
+    text-align: center;
+    transition: all 0.4s ease;
+}
+
+.premium-feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    border-color: var(--gold);
+}
+
+.premium-feature-card i {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+.premium-feature-card h3 {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+}
+
+.premium-feature-card p {
+    font-size: 0.95rem;
+    color: #666;
+}
+
+/* Feature Spotlight Sections */
+.spotlight-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 120px;
+}
+
+.spotlight-section.reverse {
+    direction: rtl;
+}
+
+.spotlight-section.reverse > * {
+    direction: ltr;
+}
+
+.spotlight-content h2 {
+    font-family: var(--serif);
+    font-size: 3rem;
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+.spotlight-content ul {
+    list-style: none;
+    margin-top: 30px;
+}
+
+.spotlight-content ul li {
+    font-size: 1.1rem;
+    color: #444;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.spotlight-content ul li i {
+    color: var(--gold);
+    margin-right: 15px;
+    font-size: 1.2rem;
+}
+
+.spotlight-image {
+    position: relative;
+    height: 500px;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.spotlight-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s ease;
+}
+
+.spotlight-image:hover img {
+    transform: scale(1.05);
+}
+
+@media (max-width: 1024px) {
+    .premium-feature-grid { grid-template-columns: repeat(2, 1fr); }
+    .spotlight-section { gap: 50px; }
+}
+
+@media (max-width: 768px) {
+    .amenities-hero { margin-top: -150px; height: 40vh; }
+    .amenities-hero-content h1 { font-size: 3rem; }
+    .premium-feature-grid { grid-template-columns: 1fr; gap: 30px; margin-bottom: 80px; }
+    
+    .spotlight-section { grid-template-columns: 1fr; gap: 40px; margin-bottom: 80px; }
+    .spotlight-section.reverse { direction: ltr; }
+    .spotlight-content h2 { font-size: 2.5rem; }
+    .spotlight-image { height: 350px; }
+}
