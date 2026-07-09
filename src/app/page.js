@@ -33,9 +33,40 @@ export default function Home() {
         setFade(1);
     };
 
+    useEffect(() => {
+        if (videoRef.current) {
+            videoRef.current.load();
+            videoRef.current.play().catch(e => console.log('Autoplay prevented:', e));
+        }
+    }, [currentVideoIndex]);
+
     // State for interactive date pickers
     const [arrivalDate, setArrivalDate] = useState('');
     const [departureDate, setDepartureDate] = useState('');
+
+    // Pre-fill dates to Today and Tomorrow on mount to avoid 'dd/mm/yyyy' placeholders
+    useEffect(() => {
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        
+        // Adjust for local timezone offset before converting to ISO
+        const formatDate = (date) => {
+            const offset = date.getTimezoneOffset() * 60000;
+            return new Date(date.getTime() - offset).toISOString().split('T')[0];
+        };
+        
+        setArrivalDate(formatDate(today));
+        setDepartureDate(formatDate(tomorrow));
+    }, []);
+
+    const getBookingUrl = () => {
+        let url = "https://bookings.asiatech.in/?page=8596&type=website";
+        if (arrivalDate) url += `&checkin=${arrivalDate}`;
+        if (departureDate) url += `&checkout=${departureDate}`;
+        return url;
+    };
+
 
     return (
         <main className="luxury-home-final">
@@ -44,19 +75,21 @@ export default function Home() {
                 <video
                     ref={videoRef}
                     className="hero-video-bg"
-                    style={{ opacity: fade * 0.5, transition: 'opacity 0.2s ease-in-out' }}
+                    style={{ opacity: fade, transition: 'opacity 0.2s ease-in-out', objectFit: 'cover', width: '100%', height: '100%', position: 'absolute', top: 0, left: 0, zIndex: 0 }}
                     autoPlay
                     muted
                     playsInline
                     onTimeUpdate={handleTimeUpdate}
                     onEnded={handleVideoEnded}
-                    src={tourVideos[currentVideoIndex]}
                     aria-label="Cinematic scenes of Mathura and Vrindavan"
-                />
-                <div className="hero-content reveal-on-scroll active">
+                >
+                    <source src={tourVideos[currentVideoIndex]} type="video/mp4" />
+                </video>
+                <div className="hero-overlay"></div>
+                <div className="hero-content reveal-on-scroll active" style={{ zIndex: 2, textAlign: 'center' }}>
                     <span style={{ letterSpacing: '5px', textTransform: 'uppercase', fontSize: '0.7rem', fontWeight: 700, color: 'white' }}>Excellence in Hospitality</span>
-                    <h1>Naari Home Stay</h1>
-                    <p style={{ letterSpacing: '3px', textTransform: 'uppercase', fontSize: '1rem', opacity: 0.8, color: 'white' }}>Sanctuary of Serenity in Mathura</p>
+                    <h1 style={{ color: 'white', fontSize: '4rem', margin: '20px 0', fontFamily: 'var(--serif)' }}>Naari Home Stay</h1>
+                    <p style={{ letterSpacing: '3px', textTransform: 'uppercase', fontSize: '1rem', opacity: 0.9, color: 'white' }}>Sanctuary of Serenity in Mathura</p>
                 </div>
             </section>
             
@@ -80,14 +113,14 @@ export default function Home() {
                         style={{ background: 'transparent', border: 'none', color: 'white', fontSize: '1rem', fontFamily: 'var(--sans)', outline: 'none' }}
                     />
                 </div>
-                <a href="https://bookings.asiatech.in/?page=8596&type=website" target="_blank" rel="noopener noreferrer" className="btn-gold-luxury" aria-label="Check Availability">Check Availability</a>
+                <a href={getBookingUrl()} target="_blank" rel="noopener noreferrer" className="btn-gold-luxury" aria-label="Check Availability">Check Availability</a>
             </div>
 
             {/* 2. Heritage Narrative */}
             <RevealWrapper as="section" className="section-luxury container">
                 <div className="grid-2">
                     <div className="reveal-frame image-frame-tall">
-                        <Image src="/images/family-vacation-suite.jpg" alt="Heritage Excellence" fill style={{ objectFit: 'cover', borderRadius: '4px' }} priority />
+                        <Image src="/images/family-vacation-suite.jpg" alt="Heritage Excellence" fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" style={{ objectFit: 'cover', borderRadius: '4px' }} priority />
                     </div>
                     <div className="text-block">
                         <span className="section-label">Our Heritage</span>
@@ -112,7 +145,7 @@ export default function Home() {
                     <div className="room-grid-luxury">
                         <div className="room-card-l">
                             <div className="reveal-frame image-frame-standard">
-                                <Image src="/images/king-size.jpg" alt="The Signature King Suite" fill style={{ objectFit: 'cover' }} />
+                                <Image src="/images/king-size.jpg" alt="The Signature King Suite" fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" style={{ objectFit: 'cover' }} />
                             </div>
                             <div style={{ paddingTop: '25px' }}>
                                 <h3 style={{ fontFamily: 'var(--serif)', fontSize: '2.2rem', marginBottom: '15px' }}>The Signature King</h3>
@@ -127,7 +160,7 @@ export default function Home() {
                         </div>
                         <div className="room-card-l">
                             <div className="reveal-frame image-frame-standard">
-                                <Image src="/images/family-suite-interconnected-king-deluxe-bedroom.jpg" alt="Grand Royal Family Suite" fill style={{ objectFit: 'cover' }} />
+                                <Image src="/images/family-suite-interconnected-king-deluxe-bedroom.jpg" alt="Grand Royal Family Suite" fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" style={{ objectFit: 'cover' }} />
                             </div>
                             <div style={{ paddingTop: '25px' }}>
                                 <h3 style={{ fontFamily: 'var(--serif)', fontSize: '2.2rem', marginBottom: '15px' }}>Grand Royal Family Suite</h3>
@@ -144,7 +177,7 @@ export default function Home() {
                 </div>
             </RevealWrapper>
 
-            {/* 4. Culinary Artistry - Replaced Image for better context */}
+            {/* 5. Culinary Artistry - Replaced Image for better context */}
             <RevealWrapper as="section" className="full-width-parallax" style={{ backgroundImage: "url('/images/banner-brij.jpg')" }}>
                 <div className="dining-overlay-box">
                     <span className="section-label">Gastronomy</span>
@@ -156,7 +189,7 @@ export default function Home() {
                 </div>
             </RevealWrapper>
 
-            {/* 5. World-Class Comfort */}
+            {/* 6. World-Class Comfort */}
             <RevealWrapper as="section" className="section-luxury container">
                 <div style={{ textAlign: 'center', marginBottom: '80px' }}>
                     <span className="section-label">Facilities</span>
@@ -222,14 +255,14 @@ export default function Home() {
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '30px' }}>
                     <div className="experience-card group image-frame-standard">
-                        <Image src="/images/mathura.jpg" alt="Yamuna Aarti" fill style={{ objectFit: 'cover', transition: 'transform 0.7s ease' }} className="group-hover:scale-110" />
+                        <Image src="/images/mathura.jpg" alt="Yamuna Aarti" fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" style={{ objectFit: 'cover', transition: 'transform 0.7s ease' }} className="group-hover:scale-110" />
                         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '30px', background: 'linear-gradient(to top, rgba(0,0,0,0.8), transparent)', color: 'white' }}>
                             <h4 style={{ fontFamily: 'var(--serif)', fontSize: '1.8rem', marginBottom: '10px' }}>Yamuna Aarti</h4>
                             <p style={{ fontSize: '0.9rem', opacity: 0.9 }}>Witness the divine evening rituals on the sacred ghats.</p>
                         </div>
                     </div>
                     <div className="experience-card group image-frame-standard">
-                        <Image src="/images/banner-brij.jpg" alt="Temple Tours" fill style={{ objectFit: 'cover', transition: 'transform 0.7s ease' }} className="group-hover:scale-110" />
+                        <Image src="/images/banner-brij.jpg" alt="Temple Tours" fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" style={{ objectFit: 'cover', transition: 'transform 0.7s ease' }} className="group-hover:scale-110" />
                         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '30px', background: 'linear-gradient(to top, rgba(0,0,0,0.8), transparent)', color: 'white' }}>
                             <h4 style={{ fontFamily: 'var(--serif)', fontSize: '1.8rem', marginBottom: '10px' }}>Temple Trail</h4>
                             <p style={{ fontSize: '0.9rem', opacity: 0.9 }}>Guided tours to Banke Bihari and Prem Mandir.</p>

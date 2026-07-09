@@ -58,6 +58,9 @@ export default function Header() {
 
             {/* Mobile Fullscreen Overlay */}
             <div className={`mobile-overlay ${menuOpen ? 'open' : ''}`}>
+                <div style={{ marginBottom: '50px' }}>
+                    <img src="/images/transparent-logo.png" alt="Naari Homestay Logo" style={{ height: '90px', width: 'auto' }} />
+                </div>
                 <ul className="mobile-overlay-links">
                     <li><Link href="/" onClick={closeMenu}>Home</Link></li>
                     <li><Link href="/about" onClick={closeMenu}>About</Link></li>
