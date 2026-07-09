@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import RevealWrapper from '@/components/RevealWrapper';
 
@@ -20,21 +20,39 @@ export default function Gallery() {
     ];
 
     const [isOpen, setIsOpen] = useState(false);
+    const [isClosing, setIsClosing] = useState(false);
     const [currentIndex, setCurrentIndex] = useState(0);
+    const glowRef = useRef(null);
+
+    useEffect(() => {
+        const handleMouseMove = (e) => {
+            if (glowRef.current) {
+                // Smoothly update the transform without triggering React re-renders
+                glowRef.current.style.transform = `translate(${e.clientX - 300}px, ${e.clientY - 300}px)`;
+            }
+        };
+        window.addEventListener('mousemove', handleMouseMove);
+        return () => window.removeEventListener('mousemove', handleMouseMove);
+    }, []);
 
     const openLightbox = (index) => {
         setCurrentIndex(index);
         setIsOpen(true);
+        setIsClosing(false);
         if (typeof document !== 'undefined') {
             document.body.style.overflow = 'hidden';
         }
     };
 
     const closeLightbox = () => {
-        setIsOpen(false);
-        if (typeof document !== 'undefined') {
-            document.body.style.overflow = 'auto';
-        }
+        setIsClosing(true);
+        setTimeout(() => {
+            setIsOpen(false);
+            setIsClosing(false);
+            if (typeof document !== 'undefined') {
+                document.body.style.overflow = 'auto';
+            }
+        }, 400); // Wait for CSS animation to finish
     };
 
     const goToPrevious = (e) => {
@@ -59,33 +77,31 @@ export default function Gallery() {
     }, [isOpen]);
 
     return (
-        <main className="secondary-page">
+        <main className="secondary-page animated-bg" style={{ position: 'relative', overflow: 'hidden' }}>
+            <div ref={glowRef} className="ambient-mouse-glow"></div>
             <RevealWrapper as="section" className="section-luxury container">
                 <div style={{ textAlign: 'center', marginBottom: '80px' }}>
                     <span className="section-label">The Property</span>
                     <h1 className="display-title-large">A Glimpse into <i>perfection</i></h1>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
+                <div className="gallery-bento">
                     {images.map((img, index) => (
                         <div 
                             key={index} 
-                            className="experience-card group hover-lift image-frame-standard gallery-thumbnail"
+                            className="bento-item group"
                             onClick={() => openLightbox(index)}
-                            style={{ position: 'relative', cursor: 'pointer', overflow: 'hidden' }}
                         >
                             <Image 
                                 src={`/images/gallery/${img}`} 
                                 alt={`Gallery image ${index + 1}`} 
                                 fill 
+                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                                 style={{ objectFit: 'cover' }} 
+                                className="bento-image"
                             />
-                            <div className="gallery-overlay" style={{
-                                position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', 
-                                background: 'rgba(0,0,0,0.3)', display: 'flex', alignItems: 'center', 
-                                justifyContent: 'center', opacity: 0, transition: 'opacity 0.3s ease', color: 'white'
-                            }}>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+                            <div className="gallery-overlay">
+                                <span className="overlay-text">View Full</span>
                             </div>
                         </div>
                     ))}
@@ -94,30 +110,22 @@ export default function Gallery() {
 
             {isOpen && (
                 <div 
-                    className="lightbox-overlay" 
+                    className={`lightbox-overlay ${isClosing ? 'closing' : ''}`} 
                     onClick={closeLightbox}
-                    style={{
-                        position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', 
-                        background: 'rgba(0,0,0,0.95)', zIndex: 9999, display: 'flex', 
-                        flexDirection: 'column', alignItems: 'center', justifyContent: 'center'
-                    }}
                 >
                     <button 
+                        className="lightbox-close-btn"
                         onClick={closeLightbox} 
-                        style={{
-                            position: 'absolute', top: '30px', right: '30px', background: 'none', 
-                            border: 'none', color: 'white', cursor: 'pointer', zIndex: 10000
-                        }}
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                     </button>
                     
-                    <div style={{ position: 'relative', width: '100%', maxWidth: '1200px', height: '70vh', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 20px' }} onClick={(e) => e.stopPropagation()}>
-                        <button onClick={goToPrevious} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', width: '60px', height: '60px', borderRadius: '50%', cursor: 'pointer', zIndex: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div className="lightbox-content-wrapper" onClick={(e) => e.stopPropagation()}>
+                        <button className="lightbox-nav-btn" onClick={goToPrevious}>
                             <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
                         </button>
                         
-                        <div style={{ position: 'relative', width: '100%', height: '100%', flex: 1, margin: '0 20px' }}>
+                        <div className="lightbox-main-image">
                             <Image 
                                 src={`/images/gallery/${images[currentIndex]}`} 
                                 alt={`Gallery image ${currentIndex + 1}`} 
@@ -127,24 +135,19 @@ export default function Gallery() {
                             />
                         </div>
 
-                        <button onClick={goToNext} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', width: '60px', height: '60px', borderRadius: '50%', cursor: 'pointer', zIndex: 10, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        <button className="lightbox-nav-btn" onClick={goToNext}>
                             <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                         </button>
                     </div>
 
-                    <div style={{ display: 'flex', gap: '10px', marginTop: '30px', padding: '10px', maxWidth: '90vw', overflowX: 'auto' }}>
+                    <div className="lightbox-thumbnails">
                         {images.map((img, index) => (
                             <div 
                                 key={index} 
                                 onClick={(e) => { e.stopPropagation(); setCurrentIndex(index); }}
-                                style={{
-                                    position: 'relative', width: '80px', height: '60px', flexShrink: 0, 
-                                    cursor: 'pointer', borderRadius: '4px', overflow: 'hidden', 
-                                    opacity: index === currentIndex ? 1 : 0.5,
-                                    border: index === currentIndex ? '2px solid var(--gold)' : '2px solid transparent'
-                                }}
+                                className={`lightbox-thumb ${index === currentIndex ? 'active' : ''}`}
                             >
-                                <Image src={`/images/gallery/${img}`} alt="" fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" style={{ objectFit: 'cover' }} />
+                                <Image src={`/images/gallery/${img}`} alt="" fill sizes="100px" style={{ objectFit: 'cover' }} />
                             </div>
                         ))}
                     </div>

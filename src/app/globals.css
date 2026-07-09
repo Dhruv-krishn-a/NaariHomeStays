@@ -10,6 +10,29 @@ body {
     width: 100%;
 }
 
+/* ANIMATED BACKGROUNDS & MOUSE GLOW */
+.animated-bg {
+    background: linear-gradient(-45deg, #fdfbf7, #ffffff, #f4f0e6, #ffffff);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.ambient-mouse-glow {
+    position: fixed;
+    top: 0; left: 0;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(212,175,55,0.06) 0%, rgba(212,175,55,0) 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+}
+
 /* Elegant Typography Core */
 h1, h2, h3, h4, h5, h6 {
     font-family: var(--serif);
@@ -172,6 +195,51 @@ body:not(.home) .site-header { background: #fff !important; padding: 15px 0; box
 .social-circle:hover { background: var(--gold); color: white; border-color: var(--gold); transform: translateY(-4px); }
 .footer-bottom-final { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: #888; flex-wrap: wrap; gap: 20px; }
 
+/* BENTO GALLERY */
+.gallery-bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 320px; gap: 15px; }
+.bento-item { position: relative; overflow: hidden; cursor: pointer; background: #f9f9f9; }
+.bento-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.bento-item:nth-child(2) { grid-column: span 1; grid-row: span 1; }
+.bento-item:nth-child(3) { grid-column: span 1; grid-row: span 1; }
+.bento-item:nth-child(4) { grid-column: span 2; grid-row: span 1; }
+.bento-item:nth-child(5) { grid-column: span 1; grid-row: span 2; }
+.bento-item:nth-child(6) { grid-column: span 1; grid-row: span 1; }
+.bento-item:nth-child(7) { grid-column: span 2; grid-row: span 2; }
+.bento-item:nth-child(8) { grid-column: span 1; grid-row: span 1; }
+.bento-item:nth-child(9) { grid-column: span 2; grid-row: span 1; }
+.bento-item:nth-child(10) { grid-column: span 1; grid-row: span 1; }
+.bento-item:nth-child(11) { grid-column: span 1; grid-row: span 2; }
+.bento-item:nth-child(12) { grid-column: span 3; grid-row: span 1; }
+
+.bento-image { transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); width: 100%; height: 100%; }
+.bento-item:hover .bento-image { transform: scale(1.05); }
+
+.gallery-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+.bento-item:hover .gallery-overlay { opacity: 1; }
+.overlay-text { color: white; font-family: var(--sans); text-transform: uppercase; letter-spacing: 3px; font-size: 0.85rem; transform: translateY(15px); transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.bento-item:hover .overlay-text { transform: translateY(0); }
+
+/* LIGHTBOX ANIMATIONS */
+.lightbox-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(10,10,10,0.98); backdrop-filter: blur(15px); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; animation: lightboxFadeIn 0.4s ease-out forwards; }
+.lightbox-overlay.closing { animation: lightboxFadeOut 0.4s ease-in forwards; }
+.lightbox-content-wrapper { position: relative; width: 100%; max-width: 1200px; height: 70vh; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; animation: lightboxImageEnter 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+.lightbox-overlay.closing .lightbox-content-wrapper { animation: lightboxImageExit 0.4s ease-in forwards; }
+.lightbox-main-image { position: relative; width: 100%; height: 100%; flex: 1; margin: 0 20px; }
+.lightbox-close-btn { position: absolute; top: 30px; right: 30px; background: none; border: none; color: white; cursor: pointer; z-index: 10000; transition: transform 0.3s ease; }
+.lightbox-close-btn:hover { transform: scale(1.1) rotate(90deg); color: var(--gold); }
+.lightbox-nav-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; width: 60px; height: 60px; border-radius: 50%; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; backdrop-filter: blur(5px); }
+.lightbox-nav-btn:hover { background: var(--gold); border-color: var(--gold); transform: scale(1.1); }
+.lightbox-thumbnails { display: flex; gap: 10px; margin-top: 30px; padding: 10px; max-width: 90vw; overflow-x: auto; animation: lightboxThumbnailsEnter 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s forwards; opacity: 0; scrollbar-width: none; }
+.lightbox-thumbnails::-webkit-scrollbar { display: none; }
+.lightbox-thumb { position: relative; width: 80px; height: 60px; flex-shrink: 0; cursor: pointer; border-radius: 4px; overflow: hidden; opacity: 0.5; border: 2px solid transparent; transition: all 0.3s ease; }
+.lightbox-thumb.active, .lightbox-thumb:hover { opacity: 1; border-color: var(--gold); }
+
+@keyframes lightboxFadeIn { 0% { opacity: 0; backdrop-filter: blur(0px); } 100% { opacity: 1; backdrop-filter: blur(15px); } }
+@keyframes lightboxFadeOut { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes lightboxImageEnter { 0% { opacity: 0; transform: scale(0.9) translateY(40px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes lightboxImageExit { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0.95) translateY(20px); } }
+@keyframes lightboxThumbnailsEnter { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
+
 /* HAMBURGER MENU */
 .mobile-menu-toggle { display: none; background: transparent; border: none; color: white; font-size: 1.5rem; cursor: pointer; padding: 10px; z-index: 2100; position: relative; }
 .site-header.scrolled .mobile-menu-toggle, body:not(.home) .mobile-menu-toggle { color: var(--dark); }
@@ -244,6 +312,11 @@ body:not(.home) .site-header { background: #fff !important; padding: 15px 0; box
     .map-layer { position: relative; height: 350px; width: 100%; }
     .floating-card { width: 100%; margin: 0; box-shadow: none; border-radius: 0; padding: 50px 30px; }
     .location-details-flex { flex-direction: column; gap: 20px; }
+
+    .gallery-bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; gap: 10px; }
+    .bento-item { grid-column: span 1 !important; grid-row: span 1 !important; }
+    .bento-item:nth-child(1), .bento-item:nth-child(4), .bento-item:nth-child(7), .bento-item:nth-child(9), .bento-item:nth-child(12) { grid-column: span 2 !important; }
+    .bento-item:nth-child(1), .bento-item:nth-child(7) { grid-row: span 2 !important; }
 
     .footer-grid-final { grid-template-columns: 1fr; text-align: center; gap: 50px; }
     .footer-col { display: flex; flex-direction: column; align-items: center; }
