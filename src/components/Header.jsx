@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function Header() {
     const [scrolled, setScrolled] = useState(false);
@@ -29,7 +30,7 @@ export default function Header() {
                 </div>
                 <div className="header-main">
                     <Link href="/" onClick={closeMenu}>
-                        <img src="/images/transparent-logo.png" alt="Naari Homestay Logo" className="main-logo" />
+                        <Image src="/images/transparent-logo.png" alt="Naari Homestay Logo" className="main-logo" width={200} height={75} priority style={{ width: 'auto' }} />
                     </Link>
                 </div>
                 
@@ -59,7 +60,7 @@ export default function Header() {
             {/* Mobile Fullscreen Overlay */}
             <div className={`mobile-overlay ${menuOpen ? 'open' : ''}`}>
                 <div style={{ marginBottom: '50px' }}>
-                    <img src="/images/transparent-logo.png" alt="Naari Homestay Logo" style={{ height: '90px', width: 'auto' }} />
+                    <Image src="/images/transparent-logo.png" alt="Naari Homestay Logo" width={200} height={90} style={{ height: '90px', width: 'auto' }} />
                 </div>
                 <ul className="mobile-overlay-links">
                     <li><Link href="/" onClick={closeMenu}>Home</Link></li>

@@ -56,7 +56,9 @@ export default function Home() {
             return new Date(date.getTime() - offset).toISOString().split('T')[0];
         };
         
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setArrivalDate(formatDate(today));
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setDepartureDate(formatDate(tomorrow));
     }, []);
 
@@ -233,14 +235,14 @@ export default function Home() {
                             <div style={{ color: 'var(--gold)', marginBottom: '20px' }}>
                                 <i className="fas fa-star"></i><i className="fas fa-star"></i><i className="fas fa-star"></i><i className="fas fa-star"></i><i className="fas fa-star"></i>
                             </div>
-                            <p style={{ fontStyle: 'italic', marginBottom: '20px', color: '#ccc' }}>"An absolute sanctuary in Mathura. The hospitality was unmatched and the food was incredibly authentic and delicious."</p>
+                            <p style={{ fontStyle: 'italic', marginBottom: '20px', color: '#ccc' }}>&quot;An absolute sanctuary in Mathura. The hospitality was unmatched and the food was incredibly authentic and delicious.&quot;</p>
                             <h5 style={{ textTransform: 'uppercase', letterSpacing: '2px', fontSize: '0.8rem' }}>- Rajesh K.</h5>
                         </div>
                         <div className="hover-lift" style={{ padding: '40px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)' }}>
                             <div style={{ color: 'var(--gold)', marginBottom: '20px' }}>
                                 <i className="fas fa-star"></i><i className="fas fa-star"></i><i className="fas fa-star"></i><i className="fas fa-star"></i><i className="fas fa-star"></i>
                             </div>
-                            <p style={{ fontStyle: 'italic', marginBottom: '20px', color: '#ccc' }}>"The proximity to the transit hubs made our spiritual tour so effortless. Truly a home away from home."</p>
+                            <p style={{ fontStyle: 'italic', marginBottom: '20px', color: '#ccc' }}>&quot;The proximity to the transit hubs made our spiritual tour so effortless. Truly a home away from home.&quot;</p>
                             <h5 style={{ textTransform: 'uppercase', letterSpacing: '2px', fontSize: '0.8rem' }}>- Ananya S.</h5>
                         </div>
                     </div>

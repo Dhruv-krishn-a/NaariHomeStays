@@ -39,9 +39,6 @@ export default function Gallery() {
         setCurrentIndex(index);
         setIsOpen(true);
         setIsClosing(false);
-        if (typeof document !== 'undefined') {
-            document.body.style.overflow = 'hidden';
-        }
     };
 
     const closeLightbox = () => {
@@ -49,21 +46,29 @@ export default function Gallery() {
         setTimeout(() => {
             setIsOpen(false);
             setIsClosing(false);
-            if (typeof document !== 'undefined') {
-                document.body.style.overflow = 'auto';
-            }
         }, 400); // Wait for CSS animation to finish
     };
 
     const goToPrevious = (e) => {
-        e.stopPropagation();
+        if (e && e.stopPropagation) e.stopPropagation();
         setCurrentIndex((prevIndex) => (prevIndex === 0 ? images.length - 1 : prevIndex - 1));
     };
 
     const goToNext = (e) => {
-        e.stopPropagation();
+        if (e && e.stopPropagation) e.stopPropagation();
         setCurrentIndex((prevIndex) => (prevIndex === images.length - 1 ? 0 : prevIndex + 1));
     };
+
+    useEffect(() => {
+        if (typeof document !== 'undefined') {
+            document.body.style.overflow = isOpen ? 'hidden' : 'auto';
+        }
+        return () => {
+            if (typeof document !== 'undefined') {
+                document.body.style.overflow = 'auto';
+            }
+        };
+    }, [isOpen]);
 
     useEffect(() => {
         const handleKeyDown = (e) => {
@@ -74,6 +79,7 @@ export default function Gallery() {
         };
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isOpen]);
 
     return (
