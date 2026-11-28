@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { ASIATECH_BASE_URL, PROPERTY_INFO } from '@/data/rooms';
 
 export default function Footer() {
     return (
@@ -7,14 +8,34 @@ export default function Footer() {
             <div className="container">
                 <div className="footer-grid-final">
                     <div className="footer-col footer-brand">
-                        <h4>Naari Home Stay</h4>
-                        <p style={{ color: '#aaa', fontSize: '0.95rem', lineHeight: '1.8', marginTop: '20px', maxWidth: '90%' }}>
-                            A sanctuary that transcends the ordinary. Combining timeless Indian grace with modern precision for the global traveller.
+                        <h4 style={{ fontFamily: 'var(--serif)', fontSize: '1.8rem' }}>Naari Home Stay</h4>
+                        <p>
+                            A refined sanctuary in the heart of Mathura—offering 7 thoughtfully appointed rooms and suites where Braj heritage meets contemporary comfort.
                         </p>
-                        <div style={{ marginTop: '30px' }}>
-                            <a href="#" className="social-circle"><i className="fab fa-facebook-f"></i></a>
-                            <a href="#" className="social-circle"><i className="fab fa-instagram"></i></a>
-                            <a href="#" className="social-circle"><i className="fab fa-whatsapp"></i></a>
+                        <div style={{ marginTop: '24px' }}>
+                            <a
+                                href="https://wa.me/919359923689"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="social-circle"
+                                aria-label="WhatsApp Naari Home Stay"
+                            >
+                                <i className="fab fa-whatsapp"></i>
+                            </a>
+                            <a
+                                href={`tel:${PROPERTY_INFO.phonePrimary}`}
+                                className="social-circle"
+                                aria-label="Call Naari Home Stay"
+                            >
+                                <i className="fas fa-phone-alt"></i>
+                            </a>
+                            <a
+                                href={`mailto:${PROPERTY_INFO.email}`}
+                                className="social-circle"
+                                aria-label="Email Naari Home Stay"
+                            >
+                                <i className="fas fa-envelope"></i>
+                            </a>
                         </div>
                     </div>
 
@@ -22,52 +43,57 @@ export default function Footer() {
                         <h5>The Property</h5>
                         <ul className="footer-links">
                             <li><Link href="/about">Our Story</Link></li>
-                            <li><Link href="/rooms">Signature Suites</Link></li>
-                            <li><Link href="/amenities">Dining & Rasoi</Link></li>
-                            <li><Link href="/gallery">The Gallery</Link></li>
+                            <li><Link href="/rooms">Rooms & Suites</Link></li>
+                            <li><Link href="/amenities">Dining & Facilities</Link></li>
+                            <li><Link href="/gallery">Photo & Video Gallery</Link></li>
                         </ul>
                     </div>
 
                     <div className="footer-col">
-                        <h5>Useful Links</h5>
+                        <h5>Guest Services</h5>
                         <ul className="footer-links">
-                            <li><a href="#">Guided Tours</a></li>
-                            <li><a href="#">Spiritual Walks</a></li>
-                            <li><a href="#">Private Dining</a></li>
-                            <li><Link href="/contact">Travel Desk</Link></li>
+                            <li><a href={ASIATECH_BASE_URL} target="_blank" rel="noopener noreferrer">Online Reservations</a></li>
+                            <li><Link href="/payment">UPI & Bank Payment</Link></li>
+                            <li><Link href="/contact">Travel Desk & Tours</Link></li>
+                            <li><a href={PROPERTY_INFO.mapsUrl} target="_blank" rel="noopener noreferrer">Directions</a></li>
                         </ul>
                     </div>
 
                     <div className="footer-col">
-                        <h5>Location</h5>
-                        <p style={{ color: '#666', fontSize: '0.85rem', marginBottom: '20px' }}>
-                            64/598, Chowki Baghbahadur<br/>
-                            State Bank Chaurah, Mathura<br/>
-                            Uttar Pradesh - 281001
+                        <h5>Address & Contact</h5>
+                        <p style={{ color: '#aaa', fontSize: '0.86rem', lineHeight: 1.7, marginBottom: '16px' }}>
+                            {PROPERTY_INFO.addressLine1}<br />
+                            {PROPERTY_INFO.addressLine2}<br />
+                            {PROPERTY_INFO.city}, {PROPERTY_INFO.state} - {PROPERTY_INFO.postalCode}
                         </p>
-                        <a href="tel:+919359923689" style={{ color: 'var(--gold)', fontWeight: '700', fontSize: '0.9rem' }}>+91-9359923689</a>
+                        <a href={`tel:${PROPERTY_INFO.phonePrimary}`} style={{ color: 'var(--gold)', fontWeight: 600, fontSize: '0.9rem', display: 'block', marginBottom: '6px' }}>
+                            {PROPERTY_INFO.phonePrimary}
+                        </a>
+                        <a href={`tel:${PROPERTY_INFO.phoneSecondary}`} style={{ color: '#aaa', fontSize: '0.88rem', display: 'block', marginBottom: '6px' }}>
+                            {PROPERTY_INFO.phoneSecondary}
+                        </a>
+                        <a href={`mailto:${PROPERTY_INFO.email}`} style={{ color: '#aaa', fontSize: '0.86rem' }}>
+                            {PROPERTY_INFO.email}
+                        </a>
                     </div>
 
-                    <div className="footer-col map-column">
-                        <iframe 
-                            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14157.266749147862!2d77.6788409!3d27.4905249!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39737159d2c558e5%3A0x284c2dbbcf3f3ca8!2sNaari%20home%20Stay!5e0!3m2!1sen!2sin!4v1698307520364!5m2!1sen!2sin" 
-                            width="100%" 
-                            height="180" 
-                            style={{ border: 0, borderRadius: '4px', opacity: 0.8 }} 
-                            allowFullScreen="" 
-                            loading="lazy" 
+                    <div className="footer-col map-column" style={{ width: '100%' }}>
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14157.266749147862!2d77.6788409!3d27.4905249!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39737159d2c558e5%3A0x284c2dbbcf3f3ca8!2sNaari%20home%20Stay!5e0!3m2!1sen!2sin!4v1698307520364!5m2!1sen!2sin"
+                            width="100%"
+                            height="180"
+                            style={{ border: 0, borderRadius: '4px', opacity: 0.85 }}
+                            allowFullScreen=""
+                            loading="lazy"
                             referrerPolicy="no-referrer-when-downgrade"
-                            title="Naari Homestay Location Map"
+                            title="Naari Home Stay Mathura Map"
                         ></iframe>
                     </div>
                 </div>
 
                 <div className="footer-bottom-final">
-                    <div>&copy; 2024 Naari Home Stay Mathura. Designed for Excellence.</div>
-                    <div>
-                        <a href="#" style={{ color: 'inherit', marginLeft: '20px' }}>Privacy Policy</a>
-                        <a href="#" style={{ color: 'inherit', marginLeft: '20px' }}>Terms of Service</a>
-                    </div>
+                    <div>&copy; {new Date().getFullYear()} Naari Home Stay, Mathura. All rights reserved.</div>
+                    <div>Dampier Nagar, Mathura • Pure Vegetarian Sanctuary</div>
                 </div>
             </div>
         </footer>
