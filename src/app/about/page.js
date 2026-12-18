@@ -35,7 +35,7 @@ export default function About() {
             {/* 1. Hero Banner */}
             <RevealWrapper as="section" className="about-hero">
                 <Image
-                    src="/images/banner-brij.jpg"
+                    src="/images/exterior/hotel-drone-full.webp"
                     alt="Mathura Heritage & Naari Home Stay"
                     fill
                     sizes="100vw"
@@ -54,9 +54,10 @@ export default function About() {
             <RevealWrapper as="section" className="container">
                 <div className="grid-2">
                     <div className="story-text-content">
-                        <span className="section-label">Hospitality in Mathura</span>
-                        <h2 className="display-title-large" style={{ margin: '12px 0 20px' }}>
-                            Timeless Grace & <i>New-Age Convenience</i>
+                        <span className="section-label" style={{ color: 'var(--indigo)' }}>Hospitality in Mathura</span>
+                        <h2 className="vivanta-display" style={{ margin: '10px 0 22px' }}>
+                            <span style={{ color: 'var(--indigo-soft)' }}>TIMELESS GRACE &amp; </span>
+                            <span style={{ color: 'var(--indigo)' }}>CONVENIENCE</span>
                         </h2>
                         <p style={{ marginBottom: '16px', color: 'var(--muted)', fontSize: '1.05rem', lineHeight: 1.75 }}>
                             Naari Home Stay is a full-service boutique homestay in Mathura City that blends timeless Indian warmth with modern convenience, making it the preferred sanctuary for families, pilgrims, and discerning travellers.
@@ -68,10 +69,10 @@ export default function About() {
                             Featuring <strong>7 distinct rooms and suites</strong>—from cozy Deluxe rooms to our signature Grand Royal Suite—every space is well-furnished with comfortable beds, crisp linens, air conditioning, en-suite bathrooms, high-speed Wi-Fi, and flat-screen TVs.
                         </p>
                     </div>
-                    <div className="hover-lift image-frame-tall">
+                    <div className="hover-lift luxury-image-hover about-story-image">
                         <Image
-                            src="/images/rooms/grand-bedroom/02.webp"
-                            alt="Grand Royal Suite with Radha-Krishna Sculpted Mural at Naari Home Stay Mathura"
+                            src="/images/exterior/sanctuary-entrance.webp"
+                            alt="The arched entrance of Naari Home Stay in Mathura"
                             fill
                             sizes="(max-width: 768px) 100vw, 50vw"
                             style={{ objectFit: 'cover' }}
@@ -104,10 +105,10 @@ export default function About() {
             {/* 4. Location Context */}
             <RevealWrapper as="section" className="container" style={{ paddingBottom: '90px' }}>
                 <div className="grid-2">
-                    <div className="hover-lift image-frame-tall">
+                    <div className="hover-lift luxury-image-hover" style={{ position: 'relative', aspectRatio: '16 / 10', borderRadius: '6px', overflow: 'hidden', boxShadow: '0 20px 50px rgba(0,0,0,0.1)' }}>
                         <Image
-                            src="/images/exterior/facade-entrance.webp"
-                            alt="Naari Home Stay Entrance in Dampier Nagar Mathura"
+                            src="/images/exterior/balcony-facade-hd.webp"
+                            alt="Naari Home Stay Architecture and Balconies in Dampier Nagar Mathura"
                             fill
                             sizes="(max-width: 768px) 100vw, 50vw"
                             style={{ objectFit: 'cover' }}
@@ -117,10 +118,10 @@ export default function About() {
                         <span className="section-label">Dampier Nagar, Mathura</span>
                         <h2 className="display-title-large" style={{ marginBottom: '20px' }}>The Heart of the City</h2>
                         <p style={{ marginBottom: '16px', color: 'var(--muted)', fontSize: '1.05rem', lineHeight: 1.75 }}>
-                            Experience the charm of Naari Home Stay, centrally nestled in Dampier Nagar opposite State Bank Chaurah Police Chowki. Our location offers effortless access to Mathura&apos;s sacred landmarks and markets while preserving the warmth of a private home.
+                            Experience the charm of Naari Home Stay at <strong>64/598, Chowki Baghbahadur, Dampier Nagar (State Bank Chaurah, Opp. Police Chowki, Mathura - 281001)</strong>. Our centrally located haven offers effortless access to Mathura&apos;s sacred landmarks while preserving the warmth of a private residence.
                         </p>
                         <p style={{ color: 'var(--muted)', fontSize: '1.05rem', lineHeight: 1.75 }}>
-                            Whether arriving early morning by train or returning late from evening Yamuna Aarti, you will find safe parking, attentive staff, and quiet comfort waiting for you.
+                            With <strong>Check-in at 12:00 PM</strong> and <strong>Check-out at 11:00 AM</strong>, 100% pure vegetarian home-style meals (Onion &amp; Garlic Free Satvik on prior request), safe on-site parking, and 24/7 transport connectivity, every stay in Mathura feels seamless.
                         </p>
                     </div>
                 </div>
@@ -133,10 +134,9 @@ export default function About() {
                     <h2 className="display-title-large">7 Rooms & <i>Suites</i></h2>
                 </div>
                 <div
-                    className="slider-container"
+                    className="slider-container about-slider-frame"
                     onMouseEnter={() => setIsHovered(true)}
                     onMouseLeave={() => setIsHovered(false)}
-                    style={{ position: 'relative', width: '100%', height: '520px', overflow: 'hidden', borderRadius: '8px', boxShadow: '0 16px 40px rgba(0,0,0,0.12)', background: '#111' }}
                 >
                     <div style={{ display: 'flex', width: '100%', height: '100%', transition: 'transform 0.7s cubic-bezier(0.25, 1, 0.5, 1)', transform: `translateX(-${currentIndex * 100}%)` }}>
                         {slides.map((slide, index) => (
@@ -149,9 +149,9 @@ export default function About() {
                                     style={{ objectFit: 'cover' }}
                                     priority={index === 0}
                                 />
-                                <div style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', padding: '70px 40px 44px', background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%)', color: 'white', pointerEvents: 'none' }}>
-                                    <h3 style={{ fontFamily: 'var(--serif)', fontSize: '2.2rem', marginBottom: '8px' }}>{slide.title}</h3>
-                                    <p style={{ fontSize: '1rem', color: '#e5e5e5', maxWidth: '640px' }}>{slide.description}</p>
+                                <div style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', padding: '44px 20px 22px', background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%)', color: 'white', pointerEvents: 'none' }}>
+                                    <h3 style={{ fontFamily: 'var(--serif)', fontSize: 'clamp(1.25rem, 3.2vw, 2.2rem)', marginBottom: '6px' }}>{slide.title}</h3>
+                                    <p style={{ fontSize: 'clamp(0.82rem, 1.8vw, 1rem)', color: '#e5e5e5', maxWidth: '640px' }}>{slide.description}</p>
                                 </div>
                             </div>
                         ))}
@@ -178,7 +178,7 @@ export default function About() {
             </RevealWrapper>
 
             {/* 6. Call to Action */}
-            <RevealWrapper as="section" className="about-cta" style={{ textAlign: 'center', background: 'var(--dark)', color: 'white', padding: '84px 24px', borderRadius: '8px', margin: '0 24px 80px' }}>
+            <RevealWrapper as="section" className="about-cta" style={{ textAlign: 'center', background: 'var(--indigo-deep)', color: 'white', padding: '84px 24px', borderRadius: '8px', margin: '0 24px 80px' }}>
                 <h2 style={{ fontFamily: 'var(--serif)', fontSize: 'clamp(2rem, 4vw, 3rem)', marginBottom: '16px' }}>Ready to Experience Naari Home Stay?</h2>
                 <p style={{ color: '#bbb', marginBottom: '32px', fontSize: '1.05rem', maxWidth: '600px', marginLeft: 'auto', marginRight: 'auto' }}>
                     Reserve your stay directly via our official Asiatech booking desk for live availability and instant confirmation in Mathura.

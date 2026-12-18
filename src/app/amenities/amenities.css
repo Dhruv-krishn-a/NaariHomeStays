@@ -138,12 +138,12 @@
 }
 
 @media (max-width: 768px) {
-    .amenities-hero { margin-top: -150px; height: 40vh; }
-    .amenities-hero-content h1 { font-size: 3rem; }
-    .premium-feature-grid { grid-template-columns: 1fr; gap: 30px; margin-bottom: 80px; }
+    .amenities-hero { margin-top: 0; height: auto; min-height: 280px; padding: 48px 20px; }
+    .amenities-hero-content h1 { font-size: 2.5rem; }
+    .premium-feature-grid { grid-template-columns: 1fr; gap: 24px; margin-bottom: 56px; }
     
-    .spotlight-section { grid-template-columns: 1fr; gap: 40px; margin-bottom: 80px; }
+    .spotlight-section { grid-template-columns: 1fr; gap: 28px; margin-bottom: 56px; }
     .spotlight-section.reverse { direction: ltr; }
-    .spotlight-content h2 { font-size: 2.5rem; }
-    .spotlight-image { height: 350px; }
+    .spotlight-content h2 { font-size: 2rem; }
+    .spotlight-image { height: 260px; }
 }

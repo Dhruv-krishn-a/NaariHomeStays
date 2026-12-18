@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ASIATECH_BASE_URL, PROPERTY_INFO } from '@/data/rooms';
 
 export default function Footer() {
@@ -8,6 +9,13 @@ export default function Footer() {
             <div className="container">
                 <div className="footer-grid-final">
                     <div className="footer-col footer-brand">
+                        <Image
+                            src="/images/naari-logo.webp"
+                            alt="Naari Home Stay Mathura Logo"
+                            width={150}
+                            height={100}
+                            style={{ height: '68px', width: 'auto', marginBottom: '12px' }}
+                        />
                         <h4 style={{ fontFamily: 'var(--serif)', fontSize: '1.8rem' }}>Naari Home Stay</h4>
                         <p>
                             A refined sanctuary in the heart of Mathura—offering 7 thoughtfully appointed rooms and suites where Braj heritage meets contemporary comfort.
@@ -44,8 +52,11 @@ export default function Footer() {
                         <ul className="footer-links">
                             <li><Link href="/about">Our Story</Link></li>
                             <li><Link href="/rooms">Rooms & Suites</Link></li>
+                            <li><Link href="/menu">Kitchen Menu</Link></li>
+                            <li><Link href="/places-to-visit">Places to Visit</Link></li>
                             <li><Link href="/amenities">Dining & Facilities</Link></li>
                             <li><Link href="/gallery">Photo & Video Gallery</Link></li>
+                            <li><Link href="/reviews">Guest Reviews</Link></li>
                         </ul>
                     </div>
 

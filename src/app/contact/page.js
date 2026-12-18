@@ -33,8 +33,11 @@ export default function Contact() {
         <main className="secondary-page">
             <RevealWrapper as="section" className="section-luxury container">
                 <div style={{ textAlign: 'center', marginBottom: '64px' }}>
-                    <span className="section-label">Connect With Us</span>
-                    <h1 className="display-title-large">Contact <i>Naari Home Stay</i></h1>
+                    <span className="section-label" style={{ color: 'var(--indigo)' }}>Connect With Us</span>
+                    <h1 className="vivanta-display">
+                        <span style={{ color: 'var(--indigo-soft)' }}>CONTACT </span>
+                        <span style={{ color: 'var(--indigo)' }}>NAARI HOME STAY</span>
+                    </h1>
                 </div>
 
                 <div className="grid-2" style={{ alignItems: 'flex-start' }}>
@@ -69,7 +72,7 @@ export default function Contact() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="btn-gold-luxury"
-                                style={{ background: '#25D366', borderColor: '#25D366' }}
+                                style={{ background: '#128C7E', borderColor: '#128C7E', color: '#ffffff' }}
                             >
                                 <i className="fab fa-whatsapp"></i> Chat on WhatsApp
                             </a>

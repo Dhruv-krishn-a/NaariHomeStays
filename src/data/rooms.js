@@ -1,3 +1,7 @@
+import { PROPERTY_MEDIA } from '@/data/propertyMedia';
+
+const mediaImages = (slug, fallback) => PROPERTY_MEDIA.images[slug]?.map((image) => image.src) || fallback;
+
 export const ASIATECH_BASE_URL = "https://bookings.asiatech.in/?page=8596&type=website";
 
 export function buildAsiatechUrl(checkin, checkout) {
@@ -24,7 +28,7 @@ export const ROOMS = [
         description:
             "A serene, air-conditioned sanctuary featuring a plush King-size bed, warm architectural lighting, tea and coffee station, en-suite modern bath, and access to our open-air sit-out.",
         highlights: ["King Size Bed", "Air Conditioning", "Tea & Coffee Maker", "En-Suite Bath", "High-Speed Wi-Fi"],
-        images: [
+        images: mediaImages('king-deluxe', [
             "/images/rooms/king-deluxe/01.webp",
             "/images/rooms/king-deluxe/02.webp",
             "/images/rooms/king-deluxe/03.webp",
@@ -33,7 +37,7 @@ export const ROOMS = [
             "/images/rooms/king-deluxe/06.webp",
             "/images/rooms/king-deluxe/07.webp",
             "/images/rooms/king-deluxe/08.webp",
-        ],
+        ]),
     },
     {
         slug: "family-suite",
@@ -42,7 +46,7 @@ export const ROOMS = [
         description:
             "Thoughtfully designed for families travelling together, combining two interconnected King Deluxe rooms with private bath facilities, kitchenette access, and warm hospitality.",
         highlights: ["2 Interconnected Rooms", "2 King Beds", "Kitchenette Access", "Balcony Sit-Out", "Smart TV"],
-        images: [
+        images: mediaImages('family-suite', [
             "/images/rooms/family-suite/01.webp",
             "/images/rooms/family-suite/02.webp",
             "/images/rooms/family-suite/03.webp",
@@ -51,7 +55,7 @@ export const ROOMS = [
             "/images/rooms/family-suite/06.webp",
             "/images/rooms/family-suite/07.webp",
             "/images/rooms/family-suite/08.webp",
-        ],
+        ]),
     },
     {
         slug: "couples-deluxe",
@@ -60,7 +64,7 @@ export const ROOMS = [
         description:
             "Tailored for couples seeking quiet luxury in Mathura—featuring curved floor-to-ceiling sheer drapery, warm pendant lighting, plush bedding, and curated bath amenities.",
         highlights: ["Romantic Lighting", "Plush King Bed", "Curated Bath Kit", "24h Power Backup", "Room Service"],
-        images: [
+        images: mediaImages('couples-deluxe', [
             "/images/rooms/couples-deluxe/01.webp",
             "/images/rooms/couples-deluxe/02.webp",
             "/images/rooms/couples-deluxe/03.webp",
@@ -69,7 +73,7 @@ export const ROOMS = [
             "/images/rooms/couples-deluxe/06.webp",
             "/images/rooms/couples-deluxe/07.webp",
             "/images/rooms/couples-deluxe/08.webp",
-        ],
+        ]),
     },
     {
         slug: "twin-bedroom",
@@ -78,7 +82,7 @@ export const ROOMS = [
         description:
             "Calm, sunlit accommodation with two comfortable twin beds, soft curved drapery, modern en-suite bathroom, and effortless access to Mathura's sacred temples.",
         highlights: ["2 Twin Beds", "Air Conditioning", "En-Suite Bath", "High-Speed Wi-Fi", "24h Hot & Cold Water"],
-        images: [
+        images: mediaImages('twin-bedroom', [
             "/images/rooms/twin-bedroom/01.webp",
             "/images/rooms/twin-bedroom/02.webp",
             "/images/rooms/twin-bedroom/03.webp",
@@ -86,7 +90,7 @@ export const ROOMS = [
             "/images/rooms/twin-bedroom/05.webp",
             "/images/rooms/twin-bedroom/06.webp",
             "/images/rooms/twin-bedroom/07.webp",
-        ],
+        ]),
     },
     {
         slug: "apartment-style",
@@ -95,7 +99,7 @@ export const ROOMS = [
         description:
             "Crafted for longer spiritual retreats and extended family stays, featuring a well-equipped kitchenette with microwave and induction, Netflix-ready Smart TV, and private terrace seating.",
         highlights: ["Full Kitchenette", "Microwave & Kettle", "Netflix Smart TV", "Private Balcony", "Housekeeping"],
-        images: [
+        images: mediaImages('apartment-style', [
             "/images/rooms/apartment-style/01.webp",
             "/images/rooms/apartment-style/02.webp",
             "/images/rooms/apartment-style/03.webp",
@@ -106,7 +110,7 @@ export const ROOMS = [
             "/images/rooms/apartment-style/08.webp",
             "/images/rooms/apartment-style/09.webp",
             "/images/rooms/apartment-style/10.webp",
-        ],
+        ]),
     },
     {
         slug: "family-vacation-suite",
@@ -115,7 +119,7 @@ export const ROOMS = [
         description:
             "An expansive residence offering separate sleeping quarters, a dedicated kitchenette, modern washrooms, and access to our breezy terrace lounge for relaxed family evenings.",
         highlights: ["Multi-Room Layout", "Dedicated Kitchen", "Terrace Lounge", "En-Suite Baths", "24h Room Service"],
-        images: [
+        images: mediaImages('family-vacation-suite', [
             "/images/rooms/family-vacation-suite/01.webp",
             "/images/rooms/family-vacation-suite/02.webp",
             "/images/rooms/family-vacation-suite/03.webp",
@@ -124,7 +128,7 @@ export const ROOMS = [
             "/images/rooms/family-vacation-suite/06.webp",
             "/images/rooms/family-vacation-suite/07.webp",
             "/images/rooms/family-vacation-suite/08.webp",
-        ],
+        ]),
     },
     {
         slug: "grand-bedroom",
@@ -133,13 +137,13 @@ export const ROOMS = [
         description:
             "Our flagship grand suite—celebrating Braj heritage with a hand-sculpted Radha-Krishna Rasleela wall relief, plush blue chaise lounge, expansive seating, and multiple beds for distinguished group or VIP stays.",
         highlights: ["Radha-Krishna Mural", "Grand Living Hall", "Chaise Lounge", "Multiple Beds", "VIP Hospitality"],
-        images: [
+        images: mediaImages('grand-bedroom', [
             "/images/rooms/grand-bedroom/01.webp",
             "/images/rooms/grand-bedroom/02.webp",
             "/images/rooms/grand-bedroom/03.webp",
             "/images/rooms/grand-bedroom/04.webp",
             "/images/rooms/grand-bedroom/05.webp",
-        ],
+        ]),
     },
 ];
 

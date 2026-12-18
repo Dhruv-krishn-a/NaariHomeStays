@@ -3,7 +3,10 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import RevealWrapper from '@/components/RevealWrapper';
+import VivantaHeading from '@/components/VivantaHeading';
+import ReelsStrip from '@/components/ReelsStrip';
 import { ROOMS, PROPERTY_INFO, buildAsiatechUrl } from '@/data/rooms';
+import { PROPERTY_MEDIA } from '@/data/propertyMedia';
 
 export default function Home() {
     const [arrivalDate, setArrivalDate] = useState('');
@@ -37,18 +40,18 @@ export default function Home() {
             <section className="hero-raffles">
                 <video
                     className="hero-video-bg"
-                    poster="/images/exterior/facade-entrance.webp"
+                    poster="/images/hero-poster.webp"
                     autoPlay
                     muted
                     loop
                     playsInline
-                    preload="metadata"
+                    preload="auto"
                     aria-label="Aerial drone tour of Naari Home Stay in Mathura"
                 >
-                    <source src="/videos/naari-hero-drone.mp4" type="video/mp4" />
+                    <source src="/videos/hero/homepage.mp4" type="video/mp4" />
                 </video>
                 <div className="hero-overlay"></div>
-                <div className="hero-content reveal-on-scroll active">
+                <div className="hero-content hero-stagger">
                     <span style={{ letterSpacing: '5px', textTransform: 'uppercase', fontSize: '0.72rem', fontWeight: 600, color: 'var(--gold-light)' }}>
                         Dampier Nagar • Mathura
                     </span>
@@ -63,6 +66,8 @@ export default function Home() {
                     </div>
                 </div>
             </section>
+
+            <ReelsStrip />
 
             {/* 2. Interactive Asiatech Booking Bar */}
             <div className="booking-bar">
@@ -107,26 +112,28 @@ export default function Home() {
             {/* 3. Heritage Narrative */}
             <RevealWrapper as="section" className="section-luxury container">
                 <div className="grid-2">
-                    <div className="image-frame-tall hover-lift">
+                    <div className="hover-lift luxury-image-hover" style={{ position: 'relative', aspectRatio: '16 / 11', borderRadius: '6px', overflow: 'hidden', boxShadow: '0 20px 50px rgba(0,0,0,0.12)', background: 'var(--sand)' }}>
                         <Image
-                            src="/images/exterior/facade-entrance.webp"
-                            alt="Naari Home Stay Exterior Facade in Mathura"
+                            src="/images/exterior/sanctuary-entrance.webp"
+                            alt="Grand arched stone entrance of Naari Home Stay in Dampier Nagar, Mathura"
                             fill
                             sizes="(max-width: 768px) 100vw, 50vw"
-                            style={{ objectFit: 'cover' }}
+                            style={{ objectFit: 'cover', objectPosition: 'center' }}
                             priority
+                            quality={90}
                         />
                     </div>
                     <div className="text-block">
-                        <span className="section-label">Our Sanctuary</span>
-                        <h2 className="display-title-large">
-                            Timeless Braj Grace & <i>Contemporary Comfort</i>
+                        <span className="section-label" style={{ color: 'var(--indigo)' }}>Homestay Highlights</span>
+                        <h2 className="vivanta-display" style={{ marginBottom: '22px' }}>
+                            <span style={{ color: 'var(--indigo-soft)' }}>MATHURA&apos;S SOULFUL </span>
+                            <span style={{ color: 'var(--indigo)' }}>SANCTUARY</span>
                         </h2>
-                        <p style={{ fontSize: '1.05rem', color: 'var(--muted)', margin: '24px 0', lineHeight: 1.75 }}>
+                        <p style={{ fontSize: '1.05rem', color: 'var(--muted)', margin: '0 0 18px', lineHeight: 1.75 }}>
                             Nestled in the serene heart of Dampier Nagar, Mathura, Naari Home Stay brings refined boutique hospitality to the sacred land of Shri Krishna. Thoughtfully designed across 7 distinct rooms and suites, our residence pairs warm Indian hospitality with effortless modern convenience.
                         </p>
-                        <p style={{ fontSize: '1.05rem', color: 'var(--muted)', marginBottom: '32px', lineHeight: 1.75 }}>
-                            Just minutes from Mathura Junction Railway Station and Shri Krishna Janmabhoomi, return from your temple trail to quiet luxury, pure vegetarian dining, and 24/7 personal care.
+                        <p style={{ fontSize: '1.05rem', color: 'var(--muted)', marginBottom: '30px', lineHeight: 1.75 }}>
+                            Just minutes from Mathura Junction Railway Station and Shri Krishna Janmabhoomi, return from your temple trail to quiet luxury, pure vegetarian dining (Satvik on request), and 24/7 personal care.
                         </p>
                         <Link href="/about" className="btn-outline-luxury">
                             Discover Our Story
@@ -135,27 +142,60 @@ export default function Home() {
                 </div>
             </RevealWrapper>
 
+            {/* 3A. Dining & Balcony Evenings */}
+            <RevealWrapper as="section" className="section-luxury dining-gallery-section">
+                <div className="container">
+                    <VivantaHeading
+                        eyebrow="The Naari Table"
+                        softText="DINING &"
+                        strongText="BALCONY EVENINGS"
+                        summary="Slow mornings, warm plates, and balcony conversations—our pure-vegetarian kitchen is made for lingering a little longer."
+                    />
+                    <div className="dining-gallery-grid">
+                        {PROPERTY_MEDIA.home.dining.map((image, index) => (
+                            <div className={`dining-gallery-card dining-gallery-card-${index + 1}`} key={image.src}>
+                                <Image
+                                    src={image.src}
+                                    alt={index === 0 ? 'Balcony dining at Naari Home Stay' : 'Dining and hospitality at Naari Home Stay'}
+                                    width={index === 2 ? 1199 : 1086}
+                                    height={index === 2 ? 1312 : 1448}
+                                    sizes="(max-width: 768px) 100vw, 33vw"
+                                    style={{ width: '100%', height: 'auto' }}
+                                    quality={90}
+                                />
+                            </div>
+                        ))}
+                    </div>
+                    <div style={{ textAlign: 'center', marginTop: '32px' }}>
+                        <Link href="/menu" className="btn-outline-luxury">Explore Dining Delight</Link>
+                    </div>
+                </div>
+            </RevealWrapper>
+
             {/* 4. Signature Living (3 Featured Suites, No Prices) */}
             <RevealWrapper as="section" className="section-luxury" style={{ background: 'var(--ivory)' }}>
                 <div className="container">
-                    <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-                        <span className="section-label">Accommodations</span>
-                        <h2 className="display-title-large">Signature <i>Living</i></h2>
-                        <p style={{ maxWidth: '640px', margin: '12px auto 0', color: 'var(--muted)' }}>
-                            Seven thoughtfully appointed rooms and suites—from intimate Couples Deluxe sanctuaries to our expansive Grand Royal Suite.
-                        </p>
-                    </div>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '36px' }}>
+                    <VivantaHeading
+                        eyebrow="Accommodations"
+                        softText="SIGNATURE"
+                        strongText="LIVING"
+                        summary="Seven thoughtfully appointed rooms and suites in Dampier Nagar—from intimate Couples Deluxe sanctuaries to our expansive Grand Royal Suite."
+                        extraText="Check-in at 12:00 PM and Check-out at 11:00 AM, with 24-hour AC power backup, high-speed Wi-Fi, and live rates managed directly through Asiatech."
+                    />
+                    <div className="signature-room-list">
                         {featuredRooms.map((room) => (
                             <div key={room.slug} className="room-card-new">
-                                <div className="image-frame-standard" style={{ borderRadius: '6px 6px 0 0' }}>
-                                    <Image
-                                        src={room.images[0]}
-                                        alt={room.name}
-                                        fill
-                                        sizes="(max-width: 768px) 100vw, 33vw"
-                                        style={{ objectFit: 'cover' }}
-                                    />
+                                <div className="signature-room-gallery">
+                                    <div className="signature-room-gallery-main">
+                                        <Image src={room.images[0]} alt={`${room.name} bedroom`} fill sizes="(max-width: 768px) 100vw, 30vw" quality={90} />
+                                    </div>
+                                    <div className="signature-room-gallery-side">
+                                        {room.images.slice(1, 3).map((image, imageIndex) => (
+                                            <div key={image} className="signature-room-gallery-small">
+                                                <Image src={image} alt={`${room.name} photo ${imageIndex + 2}`} fill sizes="(max-width: 768px) 50vw, 18vw" quality={90} />
+                                            </div>
+                                        ))}
+                                    </div>
                                 </div>
                                 <div className="content">
                                     <span className="section-label" style={{ marginBottom: '6px' }}>{room.subtitle}</span>
@@ -163,6 +203,9 @@ export default function Home() {
                                     <p style={{ color: 'var(--muted)', fontSize: '0.94rem', marginBottom: '24px', lineHeight: 1.65 }}>
                                         {room.description}
                                     </p>
+                                    <ul className="signature-room-highlights">
+                                        {room.highlights.slice(0, 5).map((highlight) => <li key={highlight}><i className="fas fa-check" /> {highlight}</li>)}
+                                    </ul>
                                     <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
                                         <Link
                                             href="/rooms"
@@ -193,27 +236,35 @@ export default function Home() {
             </RevealWrapper>
 
             {/* 5. Culinary Artistry */}
-            <RevealWrapper as="section" className="full-width-parallax" style={{ backgroundImage: "url('/images/banner-brij.jpg')" }}>
+            <RevealWrapper as="section" className="full-width-parallax" style={{ backgroundImage: "url('/images/home/dining-inspired.webp')" }}>
                 <div className="dining-overlay-box">
                     <span className="section-label">Pure Vegetarian Gastronomy</span>
                     <h2 className="display-title-large" style={{ margin: '12px 0 18px' }}>
                         Dining Inspired by <i>Braj Tradition</i>
                     </h2>
                     <p style={{ color: 'var(--muted)', fontSize: '1.02rem', marginBottom: '28px', lineHeight: 1.7 }}>
-                        Savour wholesome, 100% pure vegetarian meals crafted in our Smart Kitchen & Rasoi alongside freshly brewed teas and artisanal treats from Naari Patisserie—served with 24-hour room service.
+                        Savour wholesome, 100% pure vegetarian meals crafted in our Smart Kitchen & Rasoi alongside freshly brewed teas and artisanal treats from Naari Patisserie—served with 24-hour room service. <strong>Onion &amp; Garlic Free (Satvik)</strong> meals are happily prepared on prior request.
                     </p>
-                    <Link href="/amenities" className="btn-gold-luxury" style={{ background: 'var(--dark)', borderColor: 'var(--dark)' }}>
-                        Explore Dining & Facilities
-                    </Link>
+                    <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
+                        <Link href="/menu" className="btn-gold-luxury">
+                            View Kitchen Menu
+                        </Link>
+                        <Link href="/amenities" className="btn-outline-luxury">
+                            Explore Dining &amp; Facilities
+                        </Link>
+                    </div>
                 </div>
             </RevealWrapper>
 
             {/* 6. World-Class Comfort */}
             <RevealWrapper as="section" className="section-luxury container">
-                <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-                    <span className="section-label">Facilities & Care</span>
-                    <h2 className="display-title-large">Crafted for <i>Effortless</i> Stays</h2>
-                </div>
+                <VivantaHeading
+                    eyebrow="Facilities & Care"
+                    softText="CRAFTED FOR EFFORTLESS"
+                    strongText="STAYS"
+                    summary="Thoughtful amenities designed around spiritual travellers and families—combining pure vegetarian dining, a 24/7 Braj travel desk, and complete peace of mind."
+                    extraText="Includes safe on-site car parking, laundry, 24-hour hot & cold water, CCTV security, and doctor-on-call support."
+                />
                 <div className="amenities-l-grid">
                     <div className="amenity-l-item">
                         <h3 style={{ fontFamily: 'var(--serif)', fontSize: '1.5rem', marginBottom: '12px' }}>Smart Kitchen & Rasoi</h3>
@@ -243,14 +294,17 @@ export default function Home() {
             </RevealWrapper>
 
             {/* 7. Guest Experiences */}
-            <RevealWrapper as="section" className="section-luxury" style={{ background: 'var(--dark)', color: 'white' }}>
+            <RevealWrapper as="section" className="section-luxury" style={{ background: 'var(--indigo-deep)', color: 'white' }}>
                 <div className="container" style={{ textAlign: 'center' }}>
-                    <span className="section-label">Guest Reflections</span>
-                    <h2 className="display-title-large" style={{ color: 'white', marginBottom: '48px' }}>
-                        Words of <i>Appreciation</i>
-                    </h2>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '32px' }}>
-                        <div className="hover-lift" style={{ padding: '40px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '4px' }}>
+                    <VivantaHeading
+                        eyebrow="Guest Reflections"
+                        softText="WORDS OF"
+                        strongText="APPRECIATION"
+                        dark
+                        centered
+                    />
+                    <div className="guest-quotes-grid">
+                        <div className="guest-quote hover-lift">
                             <div style={{ color: 'var(--gold)', marginBottom: '18px' }}>
                                 <i className="fas fa-star"></i> <i className="fas fa-star"></i> <i className="fas fa-star"></i> <i className="fas fa-star"></i> <i className="fas fa-star"></i>
                             </div>
@@ -259,7 +313,7 @@ export default function Home() {
                             </p>
                             <h4 style={{ textTransform: 'uppercase', letterSpacing: '2px', fontSize: '0.8rem', color: 'var(--gold-light)' }}>Rajesh K.</h4>
                         </div>
-                        <div className="hover-lift" style={{ padding: '40px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '4px' }}>
+                        <div className="guest-quote hover-lift">
                             <div style={{ color: 'var(--gold)', marginBottom: '18px' }}>
                                 <i className="fas fa-star"></i> <i className="fas fa-star"></i> <i className="fas fa-star"></i> <i className="fas fa-star"></i> <i className="fas fa-star"></i>
                             </div>
@@ -274,25 +328,32 @@ export default function Home() {
 
             {/* 8. Curated Braj Experiences */}
             <RevealWrapper as="section" className="section-luxury container">
-                <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-                    <span className="section-label">Explore Braj Bhoomi</span>
-                    <h2 className="display-title-large">Curated <i>Spiritual Trails</i></h2>
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '30px' }}>
-                    <div className="experience-card image-frame-standard">
-                        <Image src="/images/mathura.jpg" alt="Shri Krishna Janmabhoomi & Vishram Ghat Yamuna Aarti" fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
+                <VivantaHeading
+                    eyebrow="Explore Braj Bhoomi"
+                    softText="CURATED SPIRITUAL"
+                    strongText="TRAILS"
+                    summary="From Shri Krishna Janmabhoomi and Vishram Ghat in Mathura to Vrindavan, Govardhan, Barsana, and Gokul—explore 25 sacred landmarks curated by our travel desk."
+                />
+                <div className="braj-trails-grid">
+                    <Link href="/places-to-visit#chapter-mathura" className="experience-card experience-trail-card" style={{ display: 'block' }}>
+                        <Image src="/images/home/trails/yamuna-aarti.webp" alt="Yamuna Aarti at twilight in Mathura" width={1672} height={941} sizes="(max-width: 768px) 100vw, 50vw" style={{ width: '100%', height: 'auto' }} quality={90} />
                         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '32px', background: 'linear-gradient(to top, rgba(0,0,0,0.85), transparent)', color: 'white' }}>
                             <h3 style={{ fontFamily: 'var(--serif)', fontSize: '1.8rem', marginBottom: '8px' }}>Janmabhoomi & Yamuna Aarti</h3>
                             <p style={{ fontSize: '0.92rem', opacity: 0.9 }}>Visit Shri Krishna Janmabhoomi and witness the sacred evening Vishram Ghat Aarti in Mathura.</p>
                         </div>
-                    </div>
-                    <div className="experience-card image-frame-standard">
-                        <Image src="/images/exterior/terrace-seating.webp" alt="Evening Terrace Lounge & Braj Darshan" fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
+                    </Link>
+                    <Link href="/places-to-visit#chapter-vrindavan" className="experience-card experience-trail-card" style={{ display: 'block' }}>
+                        <Image src="/images/home/trails/krishna-courtyard.webp" alt="Golden-hour Krishna temple courtyard in Vrindavan" width={1199} height={1312} sizes="(max-width: 768px) 100vw, 50vw" style={{ width: '100%', height: 'auto' }} quality={90} />
                         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '32px', background: 'linear-gradient(to top, rgba(0,0,0,0.85), transparent)', color: 'white' }}>
                             <h3 style={{ fontFamily: 'var(--serif)', fontSize: '1.8rem', marginBottom: '8px' }}>Vrindavan & Govardhan Trail</h3>
                             <p style={{ fontSize: '0.92rem', opacity: 0.9 }}>Seamless guided excursions to Banke Bihari, Prem Mandir, and Govardhan—then unwind on our terrace.</p>
                         </div>
-                    </div>
+                    </Link>
+                </div>
+                <div style={{ textAlign: 'center', marginTop: '40px' }}>
+                    <Link href="/places-to-visit" className="btn-outline-luxury">
+                        Explore All 25 Places in Braj
+                    </Link>
                 </div>
             </RevealWrapper>
 
@@ -321,8 +382,8 @@ export default function Home() {
                             <p style={{ fontSize: '0.88rem', margin: 0, fontWeight: 600 }}>2-Minute Drive</p>
                         </div>
                         <div>
-                            <h6 style={{ color: 'var(--gold)', fontSize: '0.65rem', textTransform: 'uppercase', letterSpacing: '1.5px' }}>Public Transport</h6>
-                            <p style={{ fontSize: '0.88rem', margin: 0, fontWeight: 600 }}>24/7 at Doorstep</p>
+                            <h6 style={{ color: 'var(--gold)', fontSize: '0.65rem', textTransform: 'uppercase', letterSpacing: '1.5px' }}>Check-In / Out</h6>
+                            <p style={{ fontSize: '0.88rem', margin: 0, fontWeight: 600 }}>12:00 PM / 11:00 AM</p>
                         </div>
                     </div>
                     <a

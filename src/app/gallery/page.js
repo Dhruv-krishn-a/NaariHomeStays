@@ -1,47 +1,51 @@
 "use client";
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import RevealWrapper from '@/components/RevealWrapper';
+import { PROPERTY_MEDIA } from '@/data/propertyMedia';
+
+const image = (slug, index) => PROPERTY_MEDIA.images[slug]?.[index]?.src;
 
 const GALLERY_ITEMS = [
     // Exterior & Terrace
-    { src: '/images/exterior/facade-entrance.webp', category: 'Exterior', title: 'Main Entrance & Heritage Facade' },
-    { src: '/images/exterior/facade-day.webp', category: 'Exterior', title: 'Naari Home Stay Architecture' },
-    { src: '/images/exterior/terrace-seating.webp', category: 'Exterior', title: 'Open-Air Terrace Lounge' },
-    { src: '/images/exterior/signboard-day.webp', category: 'Exterior', title: 'Property Signage' },
-    { src: '/images/exterior/signboard-night.webp', category: 'Exterior', title: 'Illuminated Evening Welcome' },
+    { src: image('exterior', 0), category: 'Exterior', title: 'Naari Home Stay Exterior' },
+    { src: image('exterior', 1), category: 'Exterior', title: 'Naari Home Stay Facade' },
+    { src: image('exterior', 2), category: 'Exterior', title: 'Open-Air Property View' },
+    { src: image('exterior', 3), category: 'Exterior', title: 'Evening Welcome' },
+    { src: image('exterior', 4), category: 'Exterior', title: 'Dampier Nagar Stay' },
     // Grand Royal Suite
-    { src: '/images/rooms/grand-bedroom/02.webp', category: 'Grand Suite', title: 'Grand Royal Suite — Sculpted Braj Mural' },
-    { src: '/images/rooms/grand-bedroom/01.webp', category: 'Grand Suite', title: 'Grand Royal Suite — Lounge & Bedding' },
-    { src: '/images/rooms/grand-bedroom/04.webp', category: 'Grand Suite', title: 'Grand Royal Suite — Wide View' },
-    { src: '/images/rooms/grand-bedroom/03.webp', category: 'Grand Suite', title: 'Grand Royal Suite — Heritage Seating' },
+    { src: image('grand-bedroom', 0), category: 'Grand Suite', title: 'Grand Royal Suite — Sculpted Braj Mural' },
+    { src: image('grand-bedroom', 1), category: 'Grand Suite', title: 'Grand Royal Suite — Lounge & Bedding' },
+    { src: image('grand-bedroom', 2), category: 'Grand Suite', title: 'Grand Royal Suite — Wide View' },
+    { src: image('grand-bedroom', 3), category: 'Grand Suite', title: 'Grand Royal Suite — Heritage Seating' },
     // Deluxe & Twin Rooms
-    { src: '/images/rooms/king-deluxe/01.webp', category: 'Rooms', title: 'King Deluxe Room' },
-    { src: '/images/rooms/king-deluxe/03.webp', category: 'Rooms', title: 'King Deluxe — Evening Lighting' },
-    { src: '/images/rooms/couples-deluxe/01.webp', category: 'Rooms', title: 'Couples Deluxe Sanctuary' },
-    { src: '/images/rooms/couples-deluxe/03.webp', category: 'Rooms', title: 'Couples Deluxe — Sheer Drapery' },
-    { src: '/images/rooms/twin-bedroom/01.webp', category: 'Rooms', title: 'Twin Bed Room' },
-    { src: '/images/rooms/twin-bedroom/03.webp', category: 'Rooms', title: 'Twin Bed Room — Curved Curtains' },
+    { src: image('king-deluxe', 0), category: 'Rooms', title: 'King Deluxe Room' },
+    { src: image('king-deluxe', 2), category: 'Rooms', title: 'King Deluxe — Evening Lighting' },
+    { src: image('couples-deluxe', 0), category: 'Rooms', title: 'Couples Deluxe Sanctuary' },
+    { src: image('couples-deluxe', 2), category: 'Rooms', title: 'Couples Deluxe — Warm Lighting' },
+    { src: image('twin-bedroom', 0), category: 'Rooms', title: 'Twin Bed Room' },
+    { src: image('twin-bedroom', 2), category: 'Rooms', title: 'Twin Bed Room — Comfort View' },
     // Suites & Kitchenette
-    { src: '/images/rooms/apartment-style/01.webp', category: 'Suites', title: 'Apartment Style Suite' },
-    { src: '/images/rooms/apartment-style/03.webp', category: 'Suites', title: 'Apartment Suite — Master Bed' },
-    { src: '/images/rooms/family-suite/01.webp', category: 'Suites', title: 'Family Suite — Interconnected Living' },
-    { src: '/images/rooms/family-vacation-suite/01.webp', category: 'Suites', title: 'Family Vacation Suite' },
-    { src: '/images/rooms/family-vacation-suite/06.webp', category: 'Suites', title: 'Family Vacation Suite — Terrace View' },
+    { src: image('apartment-style', 0), category: 'Suites', title: 'Apartment Style Suite' },
+    { src: image('apartment-style', 2), category: 'Suites', title: 'Apartment Suite — Master Bed' },
+    { src: image('family-suite', 0), category: 'Suites', title: 'Family Suite — Interconnected Living' },
+    { src: image('family-vacation-suite', 0), category: 'Suites', title: 'Family Vacation Suite' },
+    { src: image('family-vacation-suite', 5), category: 'Suites', title: 'Family Vacation Suite — Terrace View' },
     // Kitchenette & Amenities
-    { src: '/images/rooms/apartment-style/06.webp', category: 'Amenities', title: 'Suite Kitchenette & Microwave' },
-    { src: '/images/rooms/king-deluxe/06.webp', category: 'Amenities', title: 'In-Room Tea & Coffee Station' },
-    { src: '/images/rooms/couples-deluxe/07.webp', category: 'Amenities', title: 'Modern En-Suite Bathroom' },
-    { src: '/images/rooms/couples-deluxe/08.webp', category: 'Amenities', title: 'Curated Bath Amenities' },
+    { src: image('apartment-style', 5), category: 'Amenities', title: 'Suite Kitchenette & Microwave' },
+    { src: image('king-deluxe', 5), category: 'Amenities', title: 'In-Room Comfort' },
+    { src: image('couples-deluxe', 6), category: 'Amenities', title: 'Modern En-Suite Bathroom' },
+    { src: image('couples-deluxe', 7), category: 'Amenities', title: 'Curated Bath Amenities' },
 ];
 
 const CATEGORIES = ['All', 'Exterior', 'Grand Suite', 'Rooms', 'Suites', 'Amenities'];
 
-const VIDEO_TOURS = [
-    { src: '/videos/reel-grand-suite.mp4', title: 'Grand Royal Suite Walkthrough', subtitle: 'Sculpted Mural & Lounge' },
-    { src: '/videos/reel-apartment-suite.mp4', title: 'Apartment Style Suite Tour', subtitle: 'Bedroom & Kitchenette' },
-    { src: '/videos/reel-night-entrance.mp4', title: 'Evening Arrival & Exterior', subtitle: 'Dampier Nagar, Mathura' },
-];
+const VIDEO_TOURS = PROPERTY_MEDIA.reels.slice(0, 3).map((reel, index) => ({
+    ...reel,
+    title: ['Arrival & Exterior', 'Suite Details', 'Naari Home Stay Moments'][index],
+    subtitle: 'Short visual tour from Mathura',
+}));
 
 export default function Gallery() {
     const [activeCategory, setActiveCategory] = useState('All');
@@ -115,8 +119,11 @@ export default function Gallery() {
 
             <RevealWrapper as="section" className="section-luxury container">
                 <div style={{ textAlign: 'center', marginBottom: '48px' }}>
-                    <span className="section-label">The Property</span>
-                    <h1 className="display-title-large">A Glimpse into <i>Serenity</i></h1>
+                    <span className="section-label" style={{ color: 'var(--indigo)' }}>The Property</span>
+                    <h1 className="vivanta-display">
+                        <span style={{ color: 'var(--indigo-soft)' }}>A GLIMPSE INTO </span>
+                        <span style={{ color: 'var(--indigo)' }}>SERENITY</span>
+                    </h1>
                     <p style={{ maxWidth: '640px', margin: '12px auto 0', color: 'var(--muted)' }}>
                         Browse our rooms, suites, terrace lounge, and exterior architecture in Mathura.
                     </p>
@@ -150,6 +157,7 @@ export default function Gallery() {
                                 fill
                                 sizes="(max-width: 768px) 50vw, 25vw"
                                 style={{ objectFit: 'cover' }}
+                                quality={90}
                             />
                             <div className="gallery-overlay">
                                 <span className="overlay-text">{item.title}</span>
@@ -175,6 +183,7 @@ export default function Gallery() {
                                     style={{ width: '100%', height: '420px', objectFit: 'cover', display: 'block' }}
                                 >
                                     <source src={vid.src} type="video/mp4" />
+                                    <source src={vid.webm} type="video/webm" />
                                 </video>
                                 <div style={{ padding: '18px 20px', color: '#fff' }}>
                                     <h3 style={{ fontFamily: 'var(--serif)', fontSize: '1.35rem', marginBottom: '4px' }}>{vid.title}</h3>
@@ -186,9 +195,10 @@ export default function Gallery() {
                 </div>
             </RevealWrapper>
 
-            {isOpen && filteredImages[currentIndex] && (
+            {isOpen && filteredImages[currentIndex] && typeof document !== 'undefined' && createPortal(
                 <div
                     className={`lightbox-overlay ${isClosing ? 'closing' : ''}`}
+                    style={{ zIndex: 99999 }}
                     onClick={closeLightbox}
                 >
                     <button className="lightbox-close-btn" onClick={closeLightbox} aria-label="Close lightbox">
@@ -207,6 +217,7 @@ export default function Gallery() {
                                 fill
                                 style={{ objectFit: 'contain' }}
                                 priority
+                                quality={90}
                             />
                         </div>
 
@@ -230,7 +241,8 @@ export default function Gallery() {
                             </div>
                         ))}
                     </div>
-                </div>
+                </div>,
+                document.body
             )}
         </main>
     );

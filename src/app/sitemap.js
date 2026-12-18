@@ -1,7 +1,7 @@
 import { PROPERTY_INFO } from "@/data/rooms";
 
 export default function sitemap() {
-    const routes = ["", "/about", "/rooms", "/amenities", "/gallery", "/contact", "/payment"];
+    const routes = ["", "/about", "/rooms", "/menu", "/places-to-visit", "/amenities", "/gallery", "/reviews", "/contact", "/payment"];
     return routes.map((route) => ({
         url: `${PROPERTY_INFO.website}${route}`,
         lastModified: new Date(),

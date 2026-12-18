@@ -11,8 +11,11 @@ export default function Payment() {
         <main className="secondary-page">
             <RevealWrapper as="section" className="section-luxury container">
                 <div style={{ textAlign: 'center', marginBottom: '56px' }}>
-                    <span className="section-label">Reservations</span>
-                    <h1 className="display-title-large">Secure Your <i>Stay</i></h1>
+                    <span className="section-label" style={{ color: 'var(--indigo)' }}>Reservations</span>
+                    <h1 className="vivanta-display">
+                        <span style={{ color: 'var(--indigo-soft)' }}>SECURE YOUR </span>
+                        <span style={{ color: 'var(--indigo)' }}>STAY</span>
+                    </h1>
                 </div>
 
                 <div className="hover-lift box-padding-luxury" style={{ maxWidth: '620px', margin: '0 auto', background: 'var(--ivory)', textAlign: 'center', border: '1px solid var(--border)', borderRadius: '8px' }}>
@@ -21,9 +24,9 @@ export default function Payment() {
                         For direct bookings confirmed with our desk, please scan the official UPI QR code below and share your payment screenshot on WhatsApp (+91-9359923689) for instant confirmation.
                     </p>
 
-                    <div style={{ background: 'white', padding: '36px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', borderRadius: '8px' }}>
+                    <div style={{ background: 'white', padding: '28px 16px', display: 'flex', flexDirection: 'column', alignItems: 'center', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', borderRadius: '8px' }}>
                         <div
-                            style={{ position: 'relative', width: '250px', height: '250px', cursor: 'zoom-in', border: '1px solid var(--border)', borderRadius: '8px', overflow: 'hidden' }}
+                            style={{ position: 'relative', width: '100%', maxWidth: '250px', aspectRatio: '1 / 1', cursor: 'zoom-in', border: '1px solid var(--border)', borderRadius: '8px', overflow: 'hidden' }}
                             onClick={() => setIsZoomed(true)}
                         >
                             <Image src="/images/NaariHomestays-payment.png" alt="Naari Home Stay Payment QR Code" fill sizes="250px" style={{ objectFit: 'contain' }} />

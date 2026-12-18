@@ -25,11 +25,23 @@ export default function Rooms() {
     }, []);
 
     return (
-        <main className="secondary-page">
+        <main className="secondary-page rooms-page">
+            <section className="rooms-page-hero">
+                <div className="rooms-page-hero-copy">
+                    <span className="section-label">Naari Home Stay • Dampier Nagar</span>
+                    <h1><span>Rooms &amp; </span><em>Suites</em></h1>
+                    <p>Seven quiet ways to stay in Mathura—shaped by warm light, generous comfort, and the spirit of Braj.</p>
+                    <a href="#room-collection" className="btn-gold-luxury">Explore the collection <i className="fas fa-arrow-down" /></a>
+                </div>
+                <div className="rooms-page-hero-orbit" aria-hidden="true"><span /><span /><span /></div>
+            </section>
             <RevealWrapper as="section" className="section-luxury container">
                 <div style={{ textAlign: 'center', marginBottom: '48px' }}>
                     <span className="section-label">Accommodations</span>
-                    <h1 className="display-title-large">Rooms & <i>Suites</i></h1>
+                    <h1 className="vivanta-display" style={{ marginBottom: '12px' }}>
+                        <span style={{ color: 'var(--indigo-soft)' }}>ROOMS &amp; </span>
+                        <span style={{ color: 'var(--indigo)' }}>SUITES</span>
+                    </h1>
                     <p style={{ maxWidth: '720px', margin: '12px auto 0', color: 'var(--muted)', fontSize: '1.05rem' }}>
                         Explore our 7 thoughtfully appointed rooms and suites in Dampier Nagar, Mathura. Select your travel dates below to check live availability and rates directly on our reservation desk.
                     </p>
@@ -37,6 +49,7 @@ export default function Rooms() {
 
                 {/* Stay Dates Selector synced with Asiatech Booking */}
                 <div
+                    className="rooms-date-panel"
                     style={{
                         background: 'var(--dark)',
                         color: '#fff',
@@ -86,12 +99,13 @@ export default function Rooms() {
                     </div>
                 </div>
 
-                {/* 7 Rooms Grid with Interactive Photo Carousels */}
-                <div className="room-grid-luxury">
-                    {ROOMS.map((room) => (
+                {/* 7 Rooms Editorial Showcase (Alternating Layout, Click-to-Enlarge) */}
+                <div id="room-collection" className="rooms-editorial-stack">
+                    {ROOMS.map((room, idx) => (
                         <RoomCard
                             key={room.slug}
                             room={room}
+                            index={idx}
                             checkin={checkin}
                             checkout={checkout}
                         />
@@ -133,7 +147,7 @@ export default function Rooms() {
                                 We strive to maintain a peaceful, family-friendly, and spiritually serene environment for every guest visiting Mathura.
                             </p>
                         </div>
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', background: 'var(--ivory)', padding: '36px', borderRadius: '4px', border: '1px solid var(--border)' }}>
+                        <div className="policy-grid-2col">
                             <div>
                                 <h3 style={{ fontFamily: 'var(--serif)', fontSize: '1.4rem', marginBottom: '8px', color: 'var(--gold)' }}>Check-In</h3>
                                 <p style={{ fontSize: '1.2rem', fontWeight: 700 }}>12:00 PM</p>
@@ -150,7 +164,7 @@ export default function Rooms() {
                                     </li>
                                     <li>
                                         <i className="fas fa-check" style={{ color: 'var(--gold)', marginRight: '10px' }}></i>
-                                        100% pure vegetarian premises.
+                                        100% pure vegetarian premises (Onion &amp; Garlic Free Satvik meals available on prior request).
                                     </li>
                                 </ul>
                             </div>

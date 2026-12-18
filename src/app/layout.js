@@ -1,18 +1,8 @@
-import { Inter, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
 import { PROPERTY_INFO } from "@/data/rooms";
-
-const inter = Inter({ subsets: ["latin"], variable: '--font-sans', display: 'swap' });
-const cormorant = Cormorant_Garamond({
-    subsets: ["latin"],
-    weight: ['300', '400', '500', '600', '700'],
-    style: ['normal', 'italic'],
-    variable: '--font-serif',
-    display: 'swap',
-});
 
 export const metadata = {
     metadataBase: new URL(PROPERTY_INFO.website),
@@ -42,9 +32,9 @@ export const metadata = {
             "7 thoughtfully appointed rooms & suites in Dampier Nagar, Mathura—minutes from Mathura Junction and Shri Krishna Janmabhoomi.",
         images: [
             {
-                url: "/images/exterior/facade-entrance.webp",
-                width: 899,
-                height: 1599,
+                url: "/images/exterior/site-01.webp",
+                width: 1920,
+                height: 1080,
                 alt: "Naari Home Stay Mathura Entrance",
             },
         ],
@@ -53,11 +43,19 @@ export const metadata = {
         card: "summary_large_image",
         title: "Naari Home Stay | Boutique Homestay in Mathura",
         description:
-            "7 AC rooms & suites, pure vegetarian Rasoi, and 24/7 hospitality in Dampier Nagar, Mathura.",
-        images: ["/images/exterior/facade-entrance.webp"],
+            "7 AC rooms & suites, pure vegetarian Rasoi (Satvik on request), and 24/7 hospitality in Dampier Nagar, Mathura.",
+        images: ["/images/exterior/site-01.webp"],
     },
     alternates: {
         canonical: "/",
+    },
+    icons: {
+        icon: [
+            { url: "/favicon.ico", sizes: "any" },
+            { url: "/icon.png", type: "image/png", sizes: "192x192" },
+        ],
+        apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+        shortcut: ["/favicon.ico"],
     },
 };
 
@@ -70,7 +68,7 @@ const jsonLd = {
     url: PROPERTY_INFO.website,
     telephone: [PROPERTY_INFO.phonePrimary, PROPERTY_INFO.phoneSecondary],
     email: PROPERTY_INFO.email,
-    image: `${PROPERTY_INFO.website}/images/exterior/facade-entrance.webp`,
+    image: `${PROPERTY_INFO.website}/images/exterior/site-01.webp`,
     checkinTime: "12:00",
     checkoutTime: "11:00",
     numberOfRooms: 7,
@@ -93,7 +91,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }) {
     return (
-        <html lang="en" className={`${inter.variable} ${cormorant.variable}`}>
+        <html lang="en">
             <head>
                 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
                 <script
